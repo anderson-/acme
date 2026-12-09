@@ -24,7 +24,9 @@ shell:
 			$(ERROR_S) "nix-shell not found. See https://nixos.org/download"; \
 			exit 127; \
 		fi; \
-		nix-shell ${NIX_SHELL_FLAGS} "${MKDIR}" --run 'make targets'; \
+		if [ -t 0 ] && [ -t 1 ]; then set -- --command 'make targets && return'; \
+		else set -- --run 'make targets'; fi; \
+		nix-shell ${NIX_SHELL_FLAGS} "${MKDIR}" "$$@"; \
 		STATUS=$$?; \
 		if [ "$$STATUS" -ne 0 ]; then \
 			$(ERROR_S) "Could not create the ACME Nix environment. See the error above."; \

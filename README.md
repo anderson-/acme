@@ -21,11 +21,14 @@ isolated, so projects pinned to different releases do not overwrite each other.
 
 ## Getting started
 
+Run `make` in a terminal to generate project targets and enter the ACME shell.
+In that shell, type `make build-` and press Tab twice to complete or list
+matching targets. Run `exit` to leave the shell.
+
 ```sh
-# Generate project targets
 make
 
-# Build an example
+# In the ACME shell
 make build-arduino-blink
 ```
 
@@ -151,9 +154,14 @@ defines:
   - FUNCONF_USE_DEBUGPRINTF=1
 ```
 
-The default `esp32` programmer is `examples/arduino/ch32-programmer`. Build and
-flash that once with Arduino, connect its SWIO pin to the CH32, then the CH32
-`flash` and `monitor` targets use `tools/ch32_flash.py` automatically.
+**Using an ESP32-C3 as the programmer** (`programmer: esp32`, the default)
+
+1. Connect the ESP32-C3 over USB. From the ACME repo, run `make` and then
+   `make flash-arduino-ch32-programmer` in the shell it opens. This is a one-time setup.
+2. With the CH32V003 powered at 3.3 V, connect ESP32-C3 `GPIO6` to CH32 `SWIO` (`PD1`)
+   and connect the two boards' `GND` pins.
+3. Run your CH32 project's flash target, for example `make flash-ch32-blink` from
+   the ACME repo. If either flash command asks for a USB port, choose the ESP32-C3.
 
 ---
 
@@ -161,7 +169,7 @@ flash that once with Arduino, connect its SWIO pin to the CH32, then the CH32
 
 | Target | Description |
 |---|---|
-| `make` | Generate project targets (default) |
+| `make` | Generate targets and open the ACME shell in a terminal (default) |
 | `make build-<platform>-<name>` | Compile a project |
 | `make flash-<platform>-<name>` | Build and flash a project |
 | `make monitor-<platform>-<name>` | Open its monitor |
@@ -183,7 +191,6 @@ make build-arduino-blink
 make build-arduino-blink-c3-zero
 make build-arduino-ota32
 make build-arduino-ota8266
-make build-arduino-ota-s3
 make build-arduino-websockets
 make build-arduino-ch32-programmer
 make build-ch32-blink
